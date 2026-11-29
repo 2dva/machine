@@ -1,0 +1,21 @@
+.boxitem {
+  border: 1px solid #ccc;
+  padding: 5px;
+  position: relative;
+  width: 100%;
+  display:flex;
+  gap: 5px;
+
+  .filled {
+    position: absolute;
+    height: 100%;
+    width: 0;
+  }
+
+  .closeButton {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+  }
+
+}
