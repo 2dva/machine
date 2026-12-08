@@ -1,17 +1,24 @@
 import './App.css'
-import { BoxItem } from './components/BoxItem'
-import { testData1, testData2 } from './state/testData'
+import { Matters } from './components/Matters'
+import { useDispatch } from 'react-redux'
+import { useEffect } from 'react'
+import { addTestMatters } from './state/testData'
 
-function App() {
+// Не забыть что для реакта надо оборачивать App в
+// <Provider store={store}>
+
+export const App = () => {
+  const dispatch = useDispatch()
+
+  useEffect(() => {
+    addTestMatters(dispatch)
+  }, [])
 
   return (
     <>
       <section id="machine">
-        <BoxItem data={testData1}></BoxItem>
-        <BoxItem data={testData2}></BoxItem>
+        <Matters listId="main"></Matters>
       </section>
     </>
   )
 }
-
-export default App

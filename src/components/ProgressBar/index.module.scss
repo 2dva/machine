@@ -2,30 +2,44 @@
 .outerbox {
   position: relative;
   width: 100%;
+  line-height: 12px;
+  // display: flex;
 
   & + .post {
     margin-top: 20px;
   }
 
   span.name {
-    font-size: 18px;
+    position: relative;
+    z-index: 1;
+    color: #fff;
+    font-size: 16px;
+    font-weight: normal;
+  }
+
+  span.amount {
+    position: absolute;
+    right: 0;
+    z-index: 1;
+    color: #fff;
+    font-size: 16px;
     font-weight: normal;
   }
 
   .progress {
+    box-sizing: border-box;
     position: relative;
     border: 1px solid gray;
-    height: 20px;
+    height: 18px;
   }
 
   .filled {
     position: absolute;
-    height: 20px;
+    height: 16px;
   }
 
-
-  .description {
-    font-size: 18px;
-    margin-top: 5px;
+  .info {
+    font-size: 16px;
+    // margin-top: 5px;
   }
 }

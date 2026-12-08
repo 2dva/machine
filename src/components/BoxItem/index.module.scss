@@ -4,18 +4,32 @@
   position: relative;
   width: 100%;
   display:flex;
-  gap: 5px;
+  gap: calc(var(--box-size) / 8);
 
-  .filled {
-    position: absolute;
-    height: 100%;
-    width: 0;
+  .button {
+    box-sizing: border-box;
+    border: 1px solid #666;
+    margin: 0;
+    padding: 0;
+    height: var(--box-size);
+    overflow: hidden;
+    flex-shrink: 0;
   }
 
-  .closeButton {
-    position: absolute;
-    top: 15px;
-    right: 15px;
+  .buttonProduce {
+    width: calc(2 * var(--box-size) + var(--box-gap));
   }
 
+  .buttonWorker {
+    width: 40px;
+  }
+
+  .buttonAutomate {
+    width: calc(2 * var(--box-size) + var(--box-gap));
+  }
+
+  .buttonDisabled {
+    background-color: #333;
+    color: var(--text-h);
+  }
 }
