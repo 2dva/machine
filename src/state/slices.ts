@@ -25,38 +25,45 @@ const matterAdapter = createEntityAdapter<StateBox>()
 const emptyInitialState = matterAdapter.getInitialState()
 // const initialState = matterAdapter.upsertMany(emptyInitialState, [])
 
+const setWorkers = (state: StateBox, workers: number) => {
+  if (workers >= 0 && workers <= state.workersMax) {
+    state.workers = workers
+  }
+}
+
+const recalculate = (state: StateBox) => {
+  state.amount = calcProgressAmount(state.amount, state.amountMax, state.rate, state.updated)
+  state.rate = state.workerRate * state.workers
+  state.updated = Date.now()
+}
+
 const matterSlice = createSlice({
   name: 'matters',
   initialState: emptyInitialState,
   reducers: {
     updateMatter: matterAdapter.updateOne,
     addMatter: matterAdapter.setOne,
-    // test (state, action) => missionsAdapter.upsertOne(state, action.payload),
-     addWorker: (state, action) => {
+    switchAutomate: (state, action) => {
       const id = action.payload
       const data = state.entities[id]
 
-      if (data && data.workers < data.workersMax) {
-        const curAmount = calcProgressAmount(data.amount, data.amountMax, data.rate, data.updated)
-        data.amount = curAmount
-        data.workers++
-        data.rate = data.workerRate * data.workers
-        // console.log(`Rate = ${data.rate}`);
-       
-        data.updated = Date.now()
-      }
+      data.automate = !data.automate
+      setWorkers(data, 0)
+      recalculate(data)
+    },
+    addWorker: (state, action) => {
+      const id = action.payload
+      const data = state.entities[id]
+
+      setWorkers(data, data.workers + 1)
+      recalculate(data)
     },
     removeWorker: (state, action) => {
       const id = action.payload
       const data = state.entities[id]
 
-      if (data && data.workers > 0) {
-        const curAmount = calcProgressAmount(data.amount, data.amountMax, data.rate, data.updated)
-        data.amount = curAmount
-        data.workers--
-        data.rate = data.workerRate * data.workers
-        data.updated = Date.now()
-      }
+      setWorkers(data, data.workers - 1)
+      recalculate(data)
     },
     // add more reducers here ...
   },
@@ -65,5 +72,5 @@ const matterSlice = createSlice({
 export const { selectAll: selectAllMatters, selectById: selectMatterById } = matterAdapter.getSelectors(
   (state: any) => state.matters
 )
-export const { updateMatter, addMatter, addWorker, removeWorker } = matterSlice.actions
+export const { updateMatter, addMatter, addWorker, removeWorker, switchAutomate } = matterSlice.actions
 export const rootReducer = matterSlice.reducer

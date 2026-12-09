@@ -1,35 +1,47 @@
 .boxitem {
   border: 1px solid #ccc;
-  padding: 5px;
   position: relative;
   width: 100%;
-  display:flex;
+  display: flex;
+  flex-direction: column;
   gap: calc(var(--box-size) / 8);
+}
 
-  .button {
-    box-sizing: border-box;
-    border: 1px solid #666;
-    margin: 0;
-    padding: 0;
-    height: var(--box-size);
-    overflow: hidden;
-    flex-shrink: 0;
-  }
+.boxitemRow {
+  padding: 5px;
+  display: flex;
+  gap: calc(var(--box-size) / 8);
+}
 
-  .buttonProduce {
-    width: calc(2 * var(--box-size) + var(--box-gap));
-  }
+.indicators {
+  width: 100%;
+  height: 10px;
+  background-color: #ccc;
+}
 
-  .buttonWorker {
-    width: 40px;
-  }
+.button {
+  box-sizing: border-box;
+  border: 1px solid #666;
+  margin: 0;
+  padding: 0;
+  height: var(--box-size);
+  overflow: hidden;
+  flex-shrink: 0;
+}
 
-  .buttonAutomate {
-    width: calc(2 * var(--box-size) + var(--box-gap));
-  }
+.buttonProduce {
+  width: calc(2 * var(--box-size) + var(--box-gap));
+}
 
-  .buttonDisabled {
-    background-color: #333;
-    color: var(--text-h);
-  }
+.buttonWorker {
+  width: 40px;
+}
+
+.buttonAutomate {
+  width: calc(2 * var(--box-size) + var(--box-gap));
+}
+
+.buttonDisabled {
+  background-color: #333;
+  color: var(--text-h);
 }

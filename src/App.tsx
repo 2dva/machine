@@ -3,9 +3,8 @@ import { Matters } from './components/Matters'
 import { useDispatch } from 'react-redux'
 import { useEffect } from 'react'
 import { addTestMatters } from './state/testData'
-
-// Не забыть что для реакта надо оборачивать App в
-// <Provider store={store}>
+import { ErrorBoundary } from 'react-error-boundary'
+import { ErrorFallback } from './components/ErrorFallback/ErrorFallback'
 
 export const App = () => {
   const dispatch = useDispatch()
@@ -16,9 +15,11 @@ export const App = () => {
 
   return (
     <>
-      <section id="machine">
-        <Matters listId="main"></Matters>
-      </section>
+      <ErrorBoundary FallbackComponent={ErrorFallback}>
+        <section id="machine">
+          <Matters listId="main"></Matters>
+        </section>
+      </ErrorBoundary>
     </>
   )
 }

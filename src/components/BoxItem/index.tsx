@@ -2,7 +2,7 @@ import css from './index.module.scss'
 import type { StateBox } from '../../state/slices'
 import { ProgressBar } from '../ProgressBar'
 import { useDispatch } from 'react-redux'
-import { addWorker, removeWorker, updateMatter } from '../../state/slices'
+import { addWorker, removeWorker, switchAutomate } from '../../state/slices'
 
 // виджет субстанции (+- a/b progress, switcher)
 export const BoxItem = ({ data }: { data: StateBox }) => {
@@ -10,7 +10,7 @@ export const BoxItem = ({ data }: { data: StateBox }) => {
   const dispatch = useDispatch()
 
   const toggleAutomate = () => {
-    dispatch(updateMatter({ id: data.id, changes: { automate: !data.automate } }))
+    dispatch(switchAutomate(data.id))
   }
 
   const workerPlus = () => {
@@ -26,19 +26,22 @@ export const BoxItem = ({ data }: { data: StateBox }) => {
 
   return (
     <div className={css.boxitem}>
-      {data.automate ? (
-        <>
-          <button className={btnPlus} onClick={workerPlus}>+</button>
-          <button className={btnMinus} onClick={workerMinus}>-</button>
-        </>
-      ) : (
-        <button className={`${css.button} ${css.buttonProduce}`}>Produce</button>
-      )}
-      <span>{data.workers}/{data.workersMax}</span>
-      <ProgressBar data={data} />
-      <button className={`${css.button} ${css.buttonAutomate}`} onClick={toggleAutomate}>
-        {autoTitle}
-      </button>
+      <div className={css.boxitemRow}>
+        {data.automate ? (
+          <>
+            <button className={btnPlus} onClick={workerPlus}>+</button>
+            <button className={btnMinus} onClick={workerMinus}>-</button>
+          </>
+        ) : (
+          <button className={`${css.button} ${css.buttonProduce}`}>Produce</button>
+        )}
+        <span>{data.workers}/{data.workersMax}</span>
+        <ProgressBar data={data} />
+        <button className={`${css.button} ${css.buttonAutomate}`} onClick={toggleAutomate}>
+          {autoTitle}
+        </button>
+      </div>
+      <div className={css.indicators}></div>
     </div>
   )
 }

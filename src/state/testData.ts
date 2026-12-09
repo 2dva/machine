@@ -35,5 +35,5 @@ const testData2: StateBox = {
 
 export const addTestMatters = (dispatch: Dispatch) => {
   dispatch(addMatter(testData1))
-  // dispatch(addMatter(testData2))
+  dispatch(addMatter(testData2))
 }
